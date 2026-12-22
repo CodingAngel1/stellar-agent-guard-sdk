@@ -26,6 +26,7 @@
 * [Architecture](architecture.md)
 * [Design Principles](design-principles.md)
 * [ADR: Fail-Closed Defaults](adr-fail-closed.md)
+* [ADR: Single Runtime Dependency](adr-single-dependency.md)
 * [Event Schema](event-schema.md)
 * [Which Integration Should I Use?](integration-decision-tree.md)
 * [Integration Hooks](integration-hooks.md)
