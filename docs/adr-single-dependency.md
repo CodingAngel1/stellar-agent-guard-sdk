@@ -32,7 +32,7 @@ policy validation, and event/error decoding — are implemented using structural
 typing against caller-supplied hooks, zero-dependency TypeScript/Web-standard
 primitives, or `devDependencies` only. Dependency updates, range governance, and
 advisory checks follow the
-[dependency update and range policy](security-posture.md#dependency-range-keep-the-caret-1701)
+[dependency update and range policy](security-posture.md#dependency-range-caret-policy-historical-baseline-1701)
 and the automated
 [`dependency-review` gate](security-posture.md#where-the-gate-lives).
 
@@ -43,7 +43,7 @@ and the automated
 | **Zero runtime dependencies** (reimplementing Stellar XDR, StrKey, transaction building, and Soroban RPC in-house) | Encoding `ScVal`, building/signing Soroban transactions, StrKey validation, Ed25519 verification, and speaking Soroban RPC are irreducibly the platform SDK's job. Reimplementing XDR serialization and RPC wire formats would duplicate security-critical code, drift from protocol upgrades, and increase the risk of subtle signing or decoding bugs. |
 | **Adding framework SDKs to `dependencies`** (`langchain`, `@elizaos/core`, `@modelcontextprotocol/sdk`, `ai`) | Pulls large, fast-moving dependency trees into every consumer's install even when they use only one framework or the core `PreFlightInterceptor` / `invoke` APIs. Structural typing against each host's pre-execution hook keeps adapters decoupled with zero runtime weight. |
 | **Adding utility libraries** (structured logger, date/time library, HTTP/fetch wrapper, crypto polyfill, or schema validator) | Expands the transitive supply-chain surface and bundle size for concerns already handled in-repo: `SILENT_LOGGER` and isolated callbacks ([Design Principles §6](design-principles.md#6-logger-optional-silence)), injected `Clock` for deterministic timing, browser-safe SHA-256 in `src/hash.ts` ([Design Principles §5](design-principles.md#5-no-backend-browser-safe-core)), and typed validation in `src/policy.ts`. |
-| **Pinning an exact `@stellar/stellar-sdk` version** (e.g. `17.3.0` without `^`) | In a library, exact pinning encourages duplicate copies of `@stellar/stellar-sdk` in consumers' dependency trees (breaking `instanceof` checks across XDR/Address types) and blocks consumers from receiving upstream security patches until this SDK releases. Reproducibility is handled by `package-lock.json` and `npm ci`; see the [dependency range policy](security-posture.md#dependency-range-keep-the-caret-1701). |
+| **Pinning an exact `@stellar/stellar-sdk` version** (e.g. `17.3.0` without `^`) | In a library, exact pinning encourages duplicate copies of `@stellar/stellar-sdk` in consumers' dependency trees (breaking `instanceof` checks across XDR/Address types) and blocks consumers from receiving upstream security patches until this SDK releases. Reproducibility is handled by `package-lock.json` and `npm ci`; see the [dependency range policy](security-posture.md#dependency-range-caret-policy-historical-baseline-1701). |
 
 ## Conditions that would reopen this decision
 
